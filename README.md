@@ -11,6 +11,19 @@ OCR (Optical Character Recognition) tool for processing PDF documents using Tess
 - Table row detection using morphological operations
 - Image preprocessing with adaptive thresholding
 
+## ⚠️ Quick Fix for TesseractError
+
+If you're getting this error:
+```
+TesseractError: Error opening data file C:\Users\...\tessdata/eng.traineddata
+```
+
+**Solution:** Open `notebook.ipynb` and run **Cell 25** (the automatic fix cell). It will download the missing language file for you.
+
+Alternatively, manually download:
+1. Download: https://github.com/tesseract-ocr/tessdata/raw/main/eng.traineddata
+2. Save to: `C:\Users\<your-username>\scoop\apps\tesseract\current\tessdata\eng.traineddata`
+
 ## Requirements
 
 - Python 3.7+
@@ -28,9 +41,14 @@ pip install -r requirements.txt
 ### 2. Install Tesseract OCR
 
 #### Windows (using Scoop)
-```bash
+```powershell
 scoop install tesseract
+scoop install tesseract-languages  # Optional: installs additional language files
 ```
+
+**Note:** The base `tesseract` package from Scoop doesn't include language data files. You can either:
+- Install `tesseract-languages` (but files may be in a different directory)
+- Use the automatic fix in notebook Cell 25 to download `eng.traineddata`
 
 #### Windows (Manual)
 Download from: https://github.com/UB-Mannheim/tesseract/wiki
@@ -65,12 +83,18 @@ Tesseract requires language data files to perform OCR. The most common error is:
 TesseractError: Error opening data file .../tessdata/eng.traineddata
 ```
 
-#### Quick Fix
+#### Automatic Fix (Recommended)
 
 1. Open `notebook.ipynb`
-2. Run the Tesseract configuration cell (Cell 23)
-3. If `eng.traineddata` is missing, run the download helper cell
-4. The language data will be automatically downloaded
+2. Run **Cell 23** - Tesseract configuration (checks for missing files)
+3. Run **Cell 24** - Diagnostic (shows where files are installed)
+4. Run **Cell 25** - Auto-Fix (downloads or copies `eng.traineddata` automatically)
+
+The auto-fix cell will:
+- Search for `eng.traineddata` in your tesseract-languages installation
+- Copy it to the correct location if found
+- Download it from GitHub if not found locally
+- Create the tessdata directory if needed
 
 #### Manual Fix
 
@@ -88,10 +112,18 @@ TesseractError: Error opening data file .../tessdata/eng.traineddata
 
 ### Running the Notebook
 
+**First Time Setup:**
 1. Open `notebook.ipynb` in Jupyter
-2. Run Cell 23 to configure Tesseract
-3. Update the PDF path and output directory in the configuration cells
-4. Run the cells sequentially
+2. Run Cell 1 (import libraries)
+3. Run Cell 23 (Tesseract configuration)
+4. If you see a warning about missing `eng.traineddata`:
+   - Run Cell 24 (diagnostic - optional)
+   - Run Cell 25 (auto-fix - downloads the file)
+5. Update the PDF path and output directory in the configuration cells
+6. Run the remaining cells sequentially
+
+**After Setup:**
+Just run cells sequentially, starting from Cell 1
 
 ### Key Functions
 
